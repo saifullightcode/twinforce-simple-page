@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English to Japanese Dictionary</title>
+    
+    <!-- Inline CSS -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            padding: 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .search-box {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        input[type="text"] {
+            width: 50%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #4CAF50;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .result-container {
+            margin-top: 30px;
+        }
+
+        .word-entry {
+            background-color: #fff;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .word-entry h3 {
+            margin-top: 0;
+            color: #4CAF50;
+        }
+
+        .word-entry p {
+            margin: 5px 0;
+        }
+
+        footer {
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            position: absolute;
+            width: 100%;
+            bottom: 0;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>English to Japanese Dictionary</h1>
+    <p>Find the Japanese translation for your English word</p>
+</header>
+
+<div class="container">
+    <div class="search-box">
+        <input type="text" id="searchWord" placeholder="Enter an English word..." />
+        <button onclick="searchWord()">Search</button>
+    </div>
+
+    <div class="result-container" id="resultContainer">
+        <!-- Search results will be displayed here -->
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2025 English to Japanese Dictionary</p>
+</footer>
+
+<!-- Inline JavaScript -->
+<script>
+    const dictionary = {
+        "hello": {
+            "meaning": "こんにちは (Konnichiwa)",
+            "pronunciation": "Konnichiwa",
+            "part_of_speech": "Interjection"
+        },
+        "thank you": {
+            "meaning": "ありがとう (Arigatou)",
+            "pronunciation": "Arigatou",
+            "part_of_speech": "Phrase"
+        },
+        "love": {
+            "meaning": "愛 (Ai)",
+            "pronunciation": "Ai",
+            "part_of_speech": "Noun"
+        },
+        "friend": {
+            "meaning": "友達 (Tomodachi)",
+            "pronunciation": "Tomodachi",
+            "part_of_speech": "Noun"
+        },
+        "beautiful": {
+            "meaning": "美しい (Utsukushii)",
+            "pronunciation": "Utsukushii",
+            "part_of_speech": "Adjective"
+        },
+        "book": {
+            "meaning": "本 (Hon)",
+            "pronunciation": "Hon",
+            "part_of_speech": "Noun"
+        }
+    };
+
+    function searchWord() {
+        const word = document.getElementById('searchWord').value.toLowerCase();
+        const resultContainer = document.getElementById('resultContainer');
+        resultContainer.innerHTML = ""; // Clear previous results
+
+        if (dictionary[word]) {
+            const wordData = dictionary[word];
+            resultContainer.innerHTML = `
+                <div class="word-entry">
+                    <h3>${word.charAt(0).toUpperCase() + word.slice(1)}</h3>
+                    <p><strong>Meaning:</strong> ${wordData.meaning}</p>
+                    <p><strong>Pronunciation:</strong> ${wordData.pronunciation}</p>
+                    <p><strong>Part of Speech:</strong> ${wordData.part_of_speech}</p>
+                </div>
+            `;
+        } else {
+            resultContainer.innerHTML = `
+                <div class="word-entry">
+                    <h3>Word not found</h3>
+                    <p>Sorry, we couldn't find the translation for "${word}".</p>
+                </div>
+            `;
+        }
+    }
+</script>
+
+</body>
+</html>
